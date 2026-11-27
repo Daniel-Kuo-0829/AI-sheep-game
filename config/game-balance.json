@@ -1,0 +1,126 @@
+{
+  "format": "project-owned-game-balance-v1",
+  "description": "Phaser prototype-derived balance baseline. Units are explicit. Difficulty is applied to enemies only as implemented by the prototype.",
+  "world": { "width": 2800, "height": 1800, "unit": "world-units" },
+  "waves": {
+    "total": 10,
+    "combatDurationMs": 30000,
+    "breakDurationMs": null,
+    "breakDurationPolicy": "player chooses when to continue",
+    "miniBossWave": 6,
+    "finalBossWave": 10,
+    "bossSpawnAtWaveStart": true,
+    "difficultyModes": { "easy": 0.8, "normal": 1.0, "hard": 1.2 },
+    "difficultyAppliesTo": ["enemy hit points", "enemy damage", "enemy movement speed", "enemy attack cooldown", "spawn interval"]
+  },
+  "player": {
+    "maxHealth": 100,
+    "moveSpeed": 225,
+    "projectileDamage": 9,
+    "projectileCooldownMs": 620,
+    "projectileSpeed": 560,
+    "projectileCount": 1,
+    "projectileSpreadRadians": 0.09,
+    "firstProjectileDelayMs": 500,
+    "nearestTargetRange": 720,
+    "projectileLifetimeMs": 1800,
+    "invulnerabilityFrames": 60,
+    "invulnerabilityFrameRate": 60,
+    "defenseReduction": 0,
+    "defenseReductionCap": 0.6,
+    "regenerationPerSecond": 0,
+    "essencePickupRange": 68
+  },
+  "progression": {
+    "firstExperienceThreshold": 5,
+    "experienceThresholdIncreasePerLevel": 2,
+    "ordinaryEssenceValue": 1,
+    "miniBossEssenceValue": 5,
+    "essenceLifetimeMs": 42000,
+    "waveEndUncollectedEssenceRetention": 0.5,
+    "experienceGainMultiplierStart": 1,
+    "experienceGainMultiplierCap": 3,
+    "shopPriceMin": 3,
+    "shopPriceMax": 10,
+    "shopRefresh": { "baseCost": 1, "costIncreasePerRefresh": 1, "unit": "essence", "reset": "each new intermission shop" },
+    "shopUpgrades": {
+      "bulletPower": { "baseIncrease": 2, "increasePerPriceAboveMin": 1.15, "rounding": "nearest integer" },
+      "maxHealth": { "baseIncrease": 12, "increasePerPriceAboveMin": 5 },
+      "defense": { "baseIncrease": 0.04, "increasePerPriceAboveMin": 0.015 }
+    },
+    "waveUpgradePool": ["bulletPower", "bulletTempo", "barrageFan", "bulletSpeed", "forestHeart", "barkArmor", "forestBloom", "essenceReach", "experienceGain", "lightHooves"],
+    "waveShopPool": ["bulletPower", "forestHeart", "barkArmor"]
+  },
+  "evolution": {
+    "damageIncrease": 5,
+    "cooldownMultiplier": 0.85,
+    "minimumCooldownMs": 260,
+    "additionalProjectiles": 1,
+    "projectileSpeedIncrease": 80,
+    "projectilePierces": 1,
+    "visualRingRadius": 210,
+    "visualRingDurationMs": 520
+  },
+  "upgrades": {
+    "bulletPowerDamage": 2,
+    "bulletTempoMultiplier": 0.86,
+    "bulletTempoMinimumCooldownMs": 220,
+    "barrageFanProjectiles": 1,
+    "projectileCountMaximum": 11,
+    "bulletSpeedIncrease": 90,
+    "maxHealthIncrease": 22,
+    "defenseIncrease": 0.12,
+    "regenerationIncreasePerSecond": 2,
+    "essenceRangeIncrease": 80,
+    "experienceGainIncrease": 0.25,
+    "moveSpeedIncrease": 24
+  },
+  "playerAbility": {
+    "cooldownMs": 9500,
+    "damagePerProjectile": 24,
+    "projectileCount": 36,
+    "projectileSpeed": 470,
+    "projectileLifetimeMs": 1750,
+    "visualRingRadius": 250,
+    "visualRingDurationMs": 420
+  },
+  "enemies": {
+    "warrior": { "health": 58, "moveSpeed": 88, "damage": 13, "attackCooldownMs": 1750, "firstAttackDelayMs": 600, "attackRange": 92, "windupMs": 360, "recoveryMs": 360 },
+    "archer": { "health": 32, "moveSpeed": 75, "damage": 8, "attackCooldownMs": 2400, "firstAttackDelayMs": 900, "minKeepDistance": 205, "preferredDistance": 292, "attackRange": 560, "windupMs": 520, "recoveryMs": 260, "arrowSpeed": 285, "arrowRadius": 8 },
+    "spear": { "health": 42, "moveSpeed": 94, "damage": 18, "attackCooldownMs": 3100, "firstAttackDelayMs": 500, "attackRange": 330, "stopDistance": 36, "windupMs": 620, "chargeSpeed": 620, "chargeDurationMs": 430, "chargeHitDistance": 46, "recoveryMs": 520 },
+    "scaling": { "healthPerWave": 0.06, "damagePerWave": 0.035 }
+  },
+  "bosses": {
+    "miniBoss": {
+      "health": 360, "moveSpeed": 62, "damage": 17, "slamRadius": 150, "slamImpactDurationMs": 600,
+      "firstSlamDelayMs": 2800, "slamWindupMs": 1150, "slamCooldownMs": 5600,
+      "rangedAttack": false, "summon": false, "essenceDrop": 5
+    },
+    "finalBoss": {
+      "health": 1120, "healthMultiplier": 1.35, "moveSpeed": 56, "damage": 32, "slamRadius": 230, "slamImpactDurationMs": 600,
+      "firstSlamDelayMs": 3500, "slamWindupMs": 1020, "slamCooldownMs": 5600,
+      "firstRangedDelayMs": 5200, "rangedWindupMs": 900, "rangedCooldownMs": 6500,
+      "rangedProjectileCount": 3, "rangedSpreadRadians": 0.17, "rangedDamageMultiplier": 0.7, "rangedProjectileSpeed": 330,
+      "firstSummonDelayMs": 7800, "summonCooldownMs": 10800, "summonedSpearmen": 3,
+      "contactStopDistance": 155
+    }
+  },
+  "spawning": {
+    "activeEnemyCap": 46,
+    "hardEnemyCap": 50,
+    "firstWarriorSpawnDelayMs": 700,
+    "nextWaveSpawnDelayMs": { "warrior": 600, "archer": 1800, "spear": 1000 },
+    "baseIntervalMs": { "warrior": 6800, "archer": 5100, "spear": 2200 },
+    "intervalReductionByWaveIndexMs": { "warrior": 1700, "archer": 1500, "spear": 850 },
+    "packSize": {
+      "warrior": { "base": 2, "waveIndexStep": 3, "maximum": 5, "unlocksAtWave": 1 },
+      "archer": { "base": 2, "waveIndexStep": 3, "maximum": 5, "unlocksAtWave": 2 },
+      "spear": { "base": 2, "waveIndexStep": 3, "maximum": 6, "unlocksAtWave": 3 }
+    }
+  },
+  "notes": [
+    "普通 100% 是初始平衡基線；簡單／困難倍率已由開發者確認。",
+    "本檔值取自目前程式原型並集中管理，屬待遊玩驗收的初始值，不代表已平衡完成。",
+    "PLAYER_INVULNERABILITY_FRAMES 目前在 update 每個場景更新 tick 減 1；60 tick 約一秒，但場景 dt 有上限。"
+  ]
+}

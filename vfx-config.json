@@ -1,0 +1,45 @@
+{
+  "format": "project-owned-vfx-config-v1",
+  "description": "本專案的特效參考設定，不是 Phaser 或任何 Skill 的官方格式；由 VFX_DESIGN.md 說明，待程式整合時取用。",
+  "colors": {
+    "playerBasic": "#FFDF38",
+    "playerEvolved": "#B45CFF",
+    "playerAbility": "#FFDF38",
+    "enemyTelegraph": "#FF4545",
+    "enemySlash": "#FFFFFF",
+    "enemyArrow": "#FFFFFF",
+    "bossProjectile": "#E84A64",
+    "bossImpact": "#E87555",
+    "essence": "#4B9DFF",
+    "pickup": "#73C9FF",
+    "upgradeAccent": "#F2D99B"
+  },
+  "effects": {
+    "playerProjectileHit": { "tier": "small", "durationMs": 260, "particles": 5, "cameraShake": 0 },
+    "playerDamage": { "tier": "medium", "durationMs": 140, "particles": 8, "cameraShake": 0.0021 },
+    "enemyDeath": { "tier": "small", "durationMs": 360, "particles": 12, "cameraShake": 0 },
+    "essencePickup": { "tier": "small", "durationMs": 180, "particles": 3, "cameraShake": 0 },
+    "warriorWindup": { "tier": "medium", "durationMs": 360, "particles": 0, "cameraShake": 0 },
+    "warriorSlash": { "tier": "medium", "durationMs": 180, "particles": 7, "cameraShake": 0 },
+    "spearChargeWarning": { "tier": "medium", "durationMs": 620, "particles": 0, "cameraShake": 0 },
+    "bossShockwaveWarning": { "tier": "large", "durationMs": 1020, "particles": 0, "cameraShake": 0 },
+    "bossShockwaveImpact": { "tier": "large", "durationMs": 600, "particles": 18, "cameraShake": 0.0028 },
+    "bossRangedWarning": { "tier": "medium", "durationMs": 900, "particles": 0, "cameraShake": 0 },
+    "bossSummon": { "tier": "medium", "durationMs": 450, "particles": 20, "cameraShake": 0 },
+    "playerAbility": { "tier": "large", "durationMs": 300, "particles": 30, "cameraShake": 0.0028 },
+    "miniBossEvolution": { "tier": "large", "durationMs": 520, "particles": 34, "cameraShake": 0.0028 },
+    "upgradeCardSelect": { "tier": "small", "durationMs": 220, "particles": 0, "cameraShake": 0 }
+  },
+  "accessibility": {
+    "screenShakeMultiplier": 0.65,
+    "reducedShakeSupported": true,
+    "reduceFlashing": true,
+    "fullScreenWhiteFlash": false,
+    "hitStopForAutoFire": false
+  },
+  "notes": [
+    "數值為設計建議，不代表程式已使用或經遊玩驗證。",
+    "一般彈幕命中不震屏；震波預警圈半徑必須與實際傷害半徑一致。",
+    "JSON 使用十六進位 CSS 顏色字串，Phaser Graphics 整合時需轉成 Phaser 色碼或由程式解析。"
+  ]
+}

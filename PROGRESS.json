@@ -1,0 +1,143 @@
+{
+  "gameType": "倖存者類型",
+  "initialScope": "升級單局：一張地圖、生存 5 分鐘、三種敵人，升級時三選一。",
+  "currentStep": "STEP 13",
+  "currentQuestion": null,
+  "completedSteps": [
+    "STEP 00",
+    "STEP 01",
+    "STEP 02",
+    "STEP 03",
+    "STEP 04",
+    "STEP 06",
+    "STEP 07",
+    "STEP 08",
+    "STEP 09",
+    "STEP 10",
+    "STEP 11",
+    "STEP 12",
+    "STEP 13"
+  ],
+  "answers": {
+    "gameType": "倖存者類型",
+    "gameName": "角鳴秘林",
+    "initialScope": "升級單局：一張地圖、生存 5 分鐘、三種敵人，升級時三選一。",
+    "assetGenerationFallback": "已確認先以 Phaser 原生 Graphics 程式繪製素材與特效，不使用付費 API。",
+    "packagePolicy": "只安裝啟動 Phaser/Vite Demo 必要的本機專案依賴；不安裝全域套件或額外服務，其他依賴需個別確認。",
+    "theme": "奇幻森林",
+    "storyPremise": "狼人入侵森林，羊主題半獸人為守護家園而戰",
+    "playerExperience": "越戰越強",
+    "mapStyle": "有障礙物的森林區域",
+    "obstacles": "少量樹幹／岩石阻擋玩家和敵人，其餘植物作裝飾",
+    "camera": "鏡頭跟隨玩家",
+    "playerCharacter": "以羊為主題的半獸人",
+    "controls": "WASD 移動，自動攻擊最近敵人",
+    "primaryAttack": "自動鎖定最近敵人，連續發射扇形彈幕",
+    "upgradeDirection": "攻擊與生存能力混合",
+    "enemyTypes": [
+      "狼人長矛兵",
+      "狼人弓箭手",
+      "狼人戰士"
+    ],
+    "enemyBehaviors": [
+      "狼人長矛兵追近後蓄力直線衝鋒",
+      "狼人弓箭手保持距離並朝玩家射箭",
+      "狼人戰士追近玩家後蓄力揮砍"
+    ],
+    "bossAppearance": "? 6 ?????????? 10 ????????",
+    "bossIdentity": "狼人首領",
+    "bossAttacks": [
+      "蓄力後的地面震波",
+      "召喚狼群"
+    ],
+    "demoScopeRevision": "?? 10 ? 30 ?????????? 6 ?????????????? 10 ??????????????????????????",
+    "failureCondition": "生命值降到 0",
+    "upgradeTrigger": "Essence adds experience and shop currency; reaching an XP threshold queues a choice shown after the current wave.",
+    "upgradeItems": [
+      "?????????????",
+      "?????????????",
+      "?????????????",
+      "?????????????",
+      "????????????",
+      "????????? 12%??? 60%",
+      "??????????? 2 ???",
+      "????????? 80 ????????",
+      "????????? 25% ?????",
+      "???????????"
+    ],
+    "activeAbility": "羊角環形掃射：向 360 度發射大量彈幕",
+    "gddConfirmedAt": "2026-11-27",
+    "shopItems": "Attack damage, maximum health, and defense only; prices range from 3 to 10 essence and higher prices grant stronger effects.",
+    "artStyle": "??????????????????? UI???????????????",
+    "initialBalanceBaseline": "普通難度 100%；簡單 80%、困難 120%（已確認，2026-11-27）",
+    "browserLoad": "開發者於 2026-11-27 回報遊戲可以載入",
+    "firstWavePlaytest": {
+      "result": "開發者回報正常",
+      "items": [
+        "WASD 移動",
+        "自動攻擊",
+        "Space 主動能力",
+        "精華收集",
+        "波末升級與商店"
+      ],
+      "date": "2026-11-27"
+    },
+    "shopRefresh": {
+      "key": "D",
+      "firstCost": 1,
+      "costIncreasePerRefresh": 1,
+      "reset": "each new intermission shop",
+      "date": "2026-11-27"
+    },
+    "maxHealthPurchase": "Increase both maximum and current health by the same amount",
+    "shopRefreshPlaytest": {
+      "result": "開發者回報正常",
+      "features": [
+        "D 刷新商店",
+        "最大生命強化同時增加目前生命"
+      ],
+      "date": "2026-11-27"
+    },
+    "miniBossPlaytest": {
+      "result": "開發者回報正常",
+      "items": [
+        "小首領攻擊預警",
+        "擊敗後紫色彈幕進化"
+      ],
+      "date": "2026-11-27"
+    },
+    "finalBossPlaytest": {
+      "result": "開發者回報正常",
+      "items": [
+        "震波",
+        "遠程攻擊",
+        "召喚",
+        "擊敗後勝利",
+        "生命值歸零失敗",
+        "重新開始"
+      ],
+      "date": "2026-11-27"
+    }
+  },
+  "pendingApprovals": [],
+  "approvedDocuments": [
+    "GDD.md",
+    "ART_BIBLE.md",
+    "CONCEPT_PROMPT.md",
+    "VFX_DESIGN.md",
+    "GAME_BALANCE.md"
+  ],
+  "generatedAssets": [],
+  "implementationNotes": "STEP 13 core-play acceptance recorded from developer reports: browser loads; first-wave controls and shop, D refresh/health refill, Wave 6 miniboss evolution, Wave 10 boss attacks, win/lose and restart all reported normal. Production build had succeeded earlier. Visual layout, dev-console errors, performance, exact salvage/refresh counters, all difficulty multipliers, and obstacle collision were not independently measured; see PLAYTEST.md.",
+  "recentCombatUpdate": "Wave roster unlocks now progress by wave: Wave 1 warriors only, Wave 2 adds archers, Wave 3 adds spearmen. Each spawn event creates a pack, and pack sizes grow every three waves.",
+  "blockers": [
+    "PixelFX 安裝器標示 High Risk；已閱讀 Skill，來源程式尚未完整稽核，故不執行其命令；目前以 Phaser 原生繪製取代。",
+    "Agent Sprite Forge 需要 Python 圖片加工工具；目前 python.exe 無法啟動且 py 未安裝。",
+    "目前執行環境沒有可呼叫的內建 image_gen 工具；素材使用 Phaser 原生繪製替代。"
+  ],
+  "deferredTasks": [
+    "Independently inspect viewport/HUD readability and browser console/performance when local preview access is available.",
+    "Measure exact 50% essence banking, refresh price progression/reset, difficulty multipliers and obstacle collision if numeric verification is required."
+  ],
+  "status": "completed_with_limitations"
+}
